@@ -1,0 +1,115 @@
+EXPRESS:
+* js framework
+* vscode is written in nodejs
+* readability, lesscode, allows to add middleware
+
+NODEMON:
+automtically restarts appn/server when file changes
+-> npm i -g nodemon // -g install globally in computer, applies to all projects
+
+POSTMAN:
+inspect->network->all
+HTTP STATUS RESPONSE CODES:
+    100-199: informational responses
+    200-299: successful responses
+    300-399: redirection msgs
+    400-499: client error responses
+    500-599: server error responses
+
+CREATING FIRST SERVER WITH EXPRESS:
+1. Creating directory
+2. Create index.js
+3. initialize npm "npm init"
+4. install express package "npm i express"
+5. write server appn in index.js
+6. start server "node index.js" / "nodemon index.js"
+ctrl+C to exit
+
+import express from "express";
+const app = express();
+
+LISTEN:
+app.listen(port,callback);
+
+LOCALHOST:
+own computer as server
+
+PORT:
+accessing appn through this channel
+
+HTTP REQUESTS:
+HYPER TEXT TRANSFER PROTOCOL
+GET:
+-> request resource from the server
+    app.get("/",(req,res)=>{
+        res.send("Hello World");
+    });
+    req.rawHeaders; //raw data where the request originated
+POST:
+sending resource to server
+PUT:
+update -> replace a resource
+PATCH:
+update -> patch up a resource
+DELETE:
+delete resource
+
+EXPRESS middleware:
+in-between requests to sraves and processing of request comes middleware.
+It does it task and moves to next task which is handling requests.
+logging, status of request
+mounted with .use() express methos
+BODY PARSER middleware:
+Parsing incoming request bodies in a middleware before your handlers, available udner req.body property.
+parse the reqy and get the data
+
+HTML FORMS:
+<form action="/login" method="POST">
+    <label for="email">Email</label>
+    <input type="text" name="email" required>
+    <input type="submit" value="submit">
+</form>
+
+CURRENT DIRECTORY:
+import {dirname} from "path";
+import {fileURLToPath} from "url"
+const __dirname = dirname(fileURLToPath(import.meta.url));
+-> above three line of code will give the pwd(of js file this code is written in) stored in __dirname.
+
+SENDING RESPONSE:
+res.send()
+res.sendFile()
+
+REQ:
+req.method
+req.url
+
+
+
+BODY PARSER:
+Parsing incoming request bodies in a middleware before your handlers, available udner req.body property.
+1. npm i body-parser
+2. import
+3. mount middleware using the express .use() method
+4. specify .urlencoded({extended:true}) to create body for URL-encoded requests like our submission form
+    console.log(req.body);
+
+logging middleware MORGAN:
+1. npm i morgan
+2. import morgan from morgan;
+3. app.use(morgan("combined")) //check other options
+console.log(req.body);
+Before:
+    { street: 'k;hwenC', pet: 'WAEC' }
+Now:
+    { street: 'k;hwenC', pet: 'WAEC' }
+    ::1 - - [28/Feb/2026:20:44:36 +0000] "POST /submit HTTP/1.1" 200 2 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+
+next():
+* proceed to next step after middleware
+we can implement our owm middleware using next()
+app.use(logger);
+function logger(req,res,next){
+    console.log(req.method);
+    next();
+}

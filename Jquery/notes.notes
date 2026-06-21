@@ -1,0 +1,88 @@
+* JQuery is a JavaScript library
+document.querySelector("h1") -> jQuery("h1"); //jquery form
+                             -> $("h1"); //even shorter form of jquery
+
+HOW TO INCORPORATE JQUERY:
+https://jquery.com/download/
+* you can use CDN like bootstrap
+* most popular google CDN https://developers.google.com/speed/libraries#jquery
+* place above js script tag
+if you put it in head section:
+    $(document).ready(function(){ -> this is to check if jquery library is loaded
+        $("h1").css("color","red");
+    });
+
+TO CHANGE COLOR PROPERTY:
+$("h1").css("color","red");
+
+We usually see minified version of file in brwoser, like everything is packed.
+www.minifier.org
+
+SELECT ELEMENTS:
+$("h1"); -> works same as querySelector
+$("h1.title");
+for querySelectorAll:
+$("button") -> both are same in jquery.
+
+MANIPULATING STYLES:
+$("h1").css("color","green");
+to get current value of css property:
+$("h1").css("color") -> green
+
+To add/remove class:
+$h1.addClass("big-title");
+$h1.addClass("big-title margin-high");//mutiple classes
+$h1.removeClass("big-title");
+To check if it has a class:
+$h1.hasClass("big-title"); -> true/false
+
+MANIPULATE TEXT:
+$("button").text("Don't click me"); //textContent
+$("button").html("<em>hey</em>"); //same as innerHTML
+
+MANIPULATE ATTRIBUTE:
+$("img").attr("src","www.google.com"); -> set value
+$("img").attr("src"); -> get value
+
+ADDING EVENT LISTENER:
+$("h1").click(function(){
+    $("h1").css("color","purple");
+})
+-> in JS for all buttons we had to loop, in jquery no need of loop;
+$("button").click(function(){
+    $("h1").css("color","blue");
+});
+KEYPRESS:
+$(document).keypress(function(event){
+    ..
+});
+on():
+$("h1").on("mousehover",function(){
+    $("h1").css("color","green");
+})
+
+ADDING/REMOVING ELEMETS:
+* $("h1").before("<button>New</button>"); //Add new button before h1
+* $("h1").after("<button>New</button>");
+* $("h1").prepend("<button>New</button>"); // before content inside h1
+* $("h1").append("<button>New</button>"); // after content inside h1
+
+* $("button").remove();
+
+AINMATIONS:
+$("h1").hide();
+$("h1").show();
+$("h1").toggle();
+$("h1").fadeOut();
+$("h1").fadeIn();
+$("h1").fadeToggle();
+$("h1").slideUp();
+$("h1").slideDown();
+$("h1").slideToggle();
+CUSTOM ANIMATION:
+* we can only add numeric css value
+* cant add color since its not number
+$("h1").animate({opacity: 0.5}); //new css rule to animate to
+$("h1").animate({margin: "20%"});
+* combining:
+$("h1").sliceUp().slideDown().animate({opacity: 0.5});

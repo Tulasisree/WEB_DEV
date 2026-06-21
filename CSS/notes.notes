@@ -1,0 +1,272 @@
+Inline:(single tag)
+    <html style="property:value"></html>
+    <html style="background:blue"></html>
+
+Internal:(single webpage)
+    <html>
+        <head>
+            <style>
+                html<!--selector-->{
+                    background:red;
+                }
+            </style>
+        </head>
+    </html>
+
+external css:(multi webpage)
+    new file
+    selector {
+        property:value;
+    }
+    html {
+        background:red;
+    }
+
+linking to html:
+    <html>
+        <head>
+            <link rel="stylesheet" href="./styles.css"/>
+        </head>
+    </html>
+
+priority : inline > internal > external
+
+CSS SELECTORS:
+element selector : all these tags will have same color
+    tag{
+        property:value;
+    }
+
+class selector:
+    .classname {
+        property:value;
+    }
+    class: can be added as atrribute to any html tag
+           can be applied to many elements
+    <h2 class="red-text">Red</h2>
+    all h2's in red
+    .red-text {
+        color:red;
+    }
+
+Id selector: can be applied to only one element
+    #idname{
+        property:value;
+    }
+    <h2 id="main">Red</h2>
+    only one h2 in red
+    #main{
+        color:red;
+    }
+
+Attribute selector: select all tags with attribute
+    tag[attribute]or[attribute:value]{
+        property:value;
+    }
+    p[draggable]{
+        color:red;
+    }
+    p[draggable="false"]{
+        color:red;
+    }
+
+Universal selector:
+    *{
+        color:red;
+    }
+
+named-color - mdn docx
+colorhunt.co
+
+font properties:
+font-size : 1px; 1/96th inch
+          : 1pt; 1/72nd inch , slightly bigger than pixel
+          : 1em; 100% of parent , relative size
+                <body 20px> <h1 1rm->means 20px (100% of parent)>
+          : 1rem; 100% of root
+                <html>
+          : xx-large
+
+font-weight : [keywords(normal, bold), relative to parent(lighter, bolder), number(100-900)]
+
+font-family : Helvetica(not all can have this),sans-serif(backup generic font type)
+            : "Times New Roman"(use "" when more than one work),serif
+google fonts
+
+text-align : centre, left, right
+
+.k {
+  background-image: url("images/crash.png");
+}
+
+INSPECTING CSS:
+
+THE CSS BOX MODEL:
+each element has box by itself
+height:
+width: 100%
+border-> takes 3 values
+    border: thickness style color;
+    border: 10px solid black
+    border-top: 
+    border-width -> takes 4 values
+        border-width : 0px 10px 20px 30px;(clockwise)
+        border-width : 0px 10px;(top/bottom left/right)
+padding -> push border out
+    padding:20px;
+margin -> outside border
+
+Content Division Element:
+    container to group section together so that its separated from other content
+
+CSS Cascade:
+inline > internal > external
+specificity -> id > attribute > class > element
+important > type > specificity > position
+color: green !important; -> this will be applied takes lead over position,specificity,type
+
+combining selectors:
+Group:
+    selector, selector{ }
+    h1,h2 {color: blue;}
+
+Child: direct child
+    parent > child { }
+    div > p { }
+
+Descendent : many levels deep
+    selector selector { }
+    div p {}
+
+chaining : apply where all selectors are true
+    selectorselector { }
+    h1#title.big { }
+
+combining combiners
+    selector selectorselector { }
+
+CSS positioning:
+    static, relative, absolute , fixed
+    position : static;
+    Relative -> position relative to default position
+    .box {
+        position : relative;
+        left : 50px;
+        top : 50px;
+    }
+    absolute -> position relative to nearest positioned ancestor or top left corner of webpage
+
+    z-index : which goes in top of other
+    z-index : -1;
+
+    fixed ->position relative to top left corner of browser window
+
+border-radious : 50% -> creates circle
+
+Display:
+    (display : block)
+    block        :  takes whole line
+    inline       :  one after other 
+                    can size of elements , since they are defaulted to size of the element
+    Inline-Block :  same line and can set height and width
+    none         :  element disappers
+    (appbrewery.github.io/css-display/)
+
+Float: (float : left)
+    left , right
+
+Clear : clears any responsibility to wrap around things that are floating;
+    (clear : left/right;)
+
+RESPONSIVE WEBSITES:
+1. Media queries
+2. CSS grid
+3. CSS Flexbox
+4.External franeworks e.g Bootstrap
+
+Media Query:
+    @media (max-width : 600px){
+        /* CSS for screens below or equal to 600px wide */
+        h1 {
+            font-size: 15px;
+        }
+    }
+    @media (min-width : 600px){
+        /* CSS for screens above 600px wide */
+    }
+    @media (min-width : 600px) and (max-width : 900px){
+        /* styles for screens btwn 600-900 */
+    }
+    @media (mmax-width : 600px) and (min-width : 900px){
+        /* styles for screens <600px  and >900px
+    }
+
+FLEXBOX:(css-tricks.com)
+    display : flex;
+        alignes all in one line , occupies whole width
+    gap : 10px (to have space btwn each element)
+    display : inline-flex 
+        occupies only space it needs
+    
+    flex-direction : row/column;
+    flex-basis : 100px; (expands along the axis, applied to childern) 
+    order:1; (changes the position in flexbox, applied to childern)
+    flex-wrap : nowrap/wrap(moves elements without enough space to next line,applied to parent container);
+    justify-content : flex-start(left)/flex-end(right)/center/space-between(elements); Horizontal
+    align-items : flex-start/flex-end/center; Vertical
+        shd set height of container
+        height: 70vh;(veiwport height - height of the window that we are viewing)
+    align-self : flex-start;(applied to specific element, independent);
+    align-content : center/flex-start/flex-end; works when flex-wap is set to wrap;
+    Flex sizing:
+        content width < width < flex-basis < min-width/max-width
+        flex-basis: 100px/ auto width adjust depending on content of element /0 (equal);
+        flex-grow: 0/1;
+        flex-shrink: 0/1;
+        or 
+        flex : 1 1 0;(grow shrink basis)
+        flex: 1 (shrink 1 grow 1 basis 1(ratio with other elements));
+    
+GRID:
+    .container{
+        display : grid;
+        grid-template-columns: 1fr 2fr;
+        grid-templare-rows: 1fr 1fr;
+        gap: 10px;
+    }
+    default behavior of grid is to take full width and height that is necessary.
+    you can also give fixed size
+    fixed sized grids are non responsive
+        grid-template-columns: 100px 200px;
+        grid-templare-rows: 400px 800px;
+    or
+        grid-template: 400px 800px / 100px 200px; (grod-template: rows/columns);
+    or
+    this gives responsiveness
+        grid-template-columns: 100px auto(fit content);
+        grid-templare-rows: 400px auto(takes 100%);
+    or 
+    fractions , responsive
+        grid-template-columns: 1fr 2fr;
+        grid-templare-rows: 1fr 1fr;   
+    or
+    minmax()
+        grid-template-columns: 200px minmax(400px, 800px);
+        grid-templare-rows: 200px 400px; 
+    or
+    repeat()
+        grid-template-columns: repeat(2,200px);
+        grid-templare-rows: repeat(2,100px);
+    or
+        grid-auto-rows : 50px; /other than rows cols 
+    
+    grids items are made using grid cells
+    grid-column : span 2;(short form of below 2 properties)
+        grid-column-start : span 2;(start at 2nd line)
+        grid-column-end : auto;(end at 4th line);
+    
+    order -> by default all items have order 0, if we make it 1 and that item will be the right most or bottommost in that grid
+        order : 1;
+
+    allows overlapping
+    

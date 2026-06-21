@@ -1,0 +1,53 @@
+* Sending data to html file from js/server 
+* rendering data from server to html file
+
+EJS:
+"npm i ejs"
+* running JS inside html file
+* ends with .ejs extension
+* we will use "res.render()" with args as file to render and js object to pass oiver the properties/data
+* res.render("index.ejs",{name:req.body["name"]}) => <%= name %>
+* .ejs files are under views, and it will know automticallythat its under views
+* EJS language support extension on VSCODE
+
+EJS TAGS:
+<%= %> // JS Output
+<% %> // JS EXECUTE , doesnot give output
+<%- %> // Render HTML, can write html
+<%% %%> //escape ejs , sHOW <% OR %> TREATED AS PLANE TEXT
+<%# %> //Stop execution , comment
+<%- include("<FILE NAME>") %> // insert another ejs file
+
+RUNNING JS IN HTML:
+<% for(let i=0; i<x.length; i++) %> // executed
+    <li>
+        <%= x[i] %> // displayed
+    </li>
+
+PASSING DATA TO EJS TEMPLATES:
+SERVER->EJS:
+res.render('index.ejs',{dayType:type, advice: adv});
+what if there is no data??
+    -> res.render('index.ejs');
+    -> In html if i try to use "dayType" , then it will throw error
+    -> checking if varaible exists , it is done through "locals" varaible
+    -> <% if locals.dayType %>
+
+EJS->SERVER:
+* as form html
+* the name attribute from the form tags can be accesed as req.body["fName"];
+
+EJS Partials and Layouts:
+Static files:
+    css,images
+    * "public" folder contains all the static content
+    * public/images/text.png , public/styles/styles.css
+    * in order to tell express where static files are located we can use middleware
+    * app.use(express.static("public"));
+    * if its under "src" then app.use(express.static("src/public"));
+    * in .ejs file we will use <link rel="stylesheet" href="/styles/content.css"> not public/styles/content.css
+
+Templating:
+    partials:
+        * <%- include("header.ejs") %> , <%- include("footer.ejs") %>
+        * 

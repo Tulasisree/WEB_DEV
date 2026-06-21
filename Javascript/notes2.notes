@@ -1,0 +1,76 @@
+INLINE JAVASCRIPT:
+<body onload = "alert('Hello')">
+-> once boy is loaded then alert hello
+
+SCRIPT TAG:
+<script type="text/javascript">
+    alert("Hello");
+</script>
+
+EXTERNAL FILE:
+<script src="app.js" charset="utf-8"></script>
+
+WHERE IS SCRIPT TAG PLACED:
+-> script comes inside body
+-> html flow goes from top to bottom , modify a tag which is not yet seen when placed script in head throws error.
+document.
+
+DOM DOCUMENT OBJECT MODEL:
+-> catalogs the web page into individual objects that we can select and manipulate.
+-> converting html to DOM is done by browser.
+-> turns elements to tree structure.
+*Html tree visi=ualiser extension in chrome*
+
+document.firstElementChild; -> whole html
+document.firstElementChild.firstElementChild; -> head tag
+document.firstElementChild.lastElementChild; -> body tag
+element.innerHTML = "hello"; -> modify part between the html tag
+element.style.color = "red"; -> modifys the style of element
+document.querySelector("input").click(); -> selects input tag and add click function to it.
+
+SELECTING HTML ELEMENTS WITH JAVASCRIPT:
+* document.getElementsByTagName("li"); -> fetches array of all elements with that tag name
+    to manimpulate:
+    -> document.getElementsByTagName("li")[0].style.color = "purple";
+* document.getElementsByClassName("btn"); -> gets array of tags with same class
+* document.getElementById("btn") ->Id id unique , so element instead of elements and no array.
+querySelector():
+    * returns a single item
+    * string we put inside the () is a selector 
+        (class, ids, tagnames same as what we use in CSS, we can also combine them)
+    -> document.querySelector("h1") -> tag
+                             ("#title") -> id
+                             (".btn") -> class
+                             ("li a") -> combing selectors two tags
+                             ("li.item") -> tag and class (no space if they are under same tag, li with classname .item)
+                             ("#list a")
+    * what if selector matches more than one item? *
+        -> we get only the 1st item that matches the selector
+        -> to get all the matches we need to use "querySelectorAll()"
+querySelectorAll():
+    * returns list of all items that matches 
+    -> document.querySelectorAll("li.item")[2].style.color = "blue"
+
+MANIPULATING CSS with JS:
+https://www.w3schools.com/jsref/dom_obj_style.asp
+* document.querySelector("h1").style.color = "red";
+* property names of CSS will be camel cased in js
+    -> document.querySelector("h1").style.fontSize = "10px"; //not font-size
+
+classList:
+* returns class associsted with that selector
+-> document.querySelector("button").classList;
+to add new class:
+    -> document.querySelector("button").classList.add("invisible");
+-> document.querySelector("button").classList.remove("invisible");
+-> document.querySelector("button").classList.toggle("invisible");
+
+TEXT MANIPULATION:
+* innerHTML: content inside , can also be "<string>Hello</string>"
+textContent:
+-> document.querySelector("h1").textContent; ->text inside , will be "Hello"
+
+ATTRIBUTE MANIPULATION:
+* document.querySelector("a").attributes; -> gives map of attributes inside "a" tag;
+* document.querySelector("a").getAttribute("href") -> returns value of the attribute
+* document.querySelector("a").setAttribute("href","www.google.com") -> setting value of attribute 

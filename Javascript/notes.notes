@@ -1,0 +1,108 @@
+for console: inspect -> sources 
+for page code: inspect -> sources -> snippets
+clear cosole: command + k , for clearing memory hard reload (right click on realod icon)
+MDN docs.
+idiomatic.js (github.com)
+alert("Hello");
+-> semicolon required
+-> ' or "
+-> comment //
+
+PRINTING:
+console.log()
+console.log(`My  name is ${sillyName}`);
+
+DATATYPES:
+string, numbers, boolean
+-> typeof(23);
+
+VARIABLES:
+var myName = "Tulasi"; [ keyword name = value;]
+
+TAKE INPUT:
+var myname = prompt("What is your name");
+
+VARIABLE NAMING RULES:
+-> can have keywords as name
+-> cannot begin with number
+-> no spaces in between
+-> can only have letters, numbers, $, _ , No others chars are allowed
+
+STRING CONCATINATION:
+"a" + "b" -> "ab"
+
+STRING LENGTH:
+name.length;
+alert("you typed in "+ s.length + " chars.You have "+ (100-s.length)+" left");
+
+SLICING AND EXTRATING PARTS OF STRING:
+name = "Tulasi";
+name.slice(0,1) ->from position 0 to not including 1
+name.slice(5,6) ->"i" last character
+
+CHANGING CASE:
+name = name.toUpperCase();
+toLowerCase();
+
+BASIC ARTHIMETIC AND MODULO:
+ - , + ,* , / , %
+
+INCREMENT DECREMENT:
+++ , --
+x+=2 for other than 1.
+
+LOG:
+console.log();
+
+FUNCTION:
+function name(args) {
+    ...
+    return x;
+}
+calling: name();
+
+function add(a,b){
+    return a+b;
+}
+
+-> function definition can be after calling
+
+MATH:
+Math.floor(1.5) -> 1;
+Math.random() -> 0 - 0.9999999999999999
+create reandom number for dice:
+Math.floor(Math.random()*6)+1 -> this will give nums from 1-6
+
+IF-ELSE:
+if(condn){
+    ..
+}else if(){
+    ..
+}else{
+    ..
+}
+
+COMPARATORS:
+> , < , >= , <=
+[x] (1 === "1")(types are checked) 
+=== , !== , 
+[√] (1 == "1")  == , != 
+&& , || , !
+
+ARRAYS:
+var arr = ["a","b","c"];
+arr.length; -> 3
+arr[0]; -> a
+arr.include("b") -> true
+arr.push("d") -> ["a","b","c","d"] adds at the end
+arr.pop(); -> ["a","b","c"] removes from end
+
+WHILE LOOP:
+while(condn){
+    action
+}
+
+FOR LOOP:
+for( var i=1; i<2; i++){
+    ...
+}

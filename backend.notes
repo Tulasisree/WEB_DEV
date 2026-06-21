@@ -1,0 +1,8 @@
+* contains server, application and database
+Server - just a computer. listens to requests from browsers and servers up the request
+Application - contains logic for webapp to function. this runs on server.
+             Determines how to respond to the request from browser.
+Database - contains user data 
+
+BACKEND TOOLS:
+ java Spring, rubyonrails, php, python(Flask, Django) , js(Node),c# ASP.NET

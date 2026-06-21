@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <% if(locals.nlen) {%>
+        <h1>Your name has <%= nlen %> letters.</h1>
+    <% } else { %>
+        <h1>Enter you name below</h1>
+    <% } %>
+    <form action="/submit" method="POST">
+        <label for="fName">firstName</label>
+        <input type="text" name="fName">
+        <label for="lName">lastName</label>
+        <input type="text" name="lName">
+        <input type="submit" value="submit">
+    </form>
+</body>
+</html>

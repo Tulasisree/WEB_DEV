@@ -1,0 +1,21 @@
+WEBPAGES:
+multiple pages are used to create a website
+refernced through anchor tag <a src="./about.html">About Page</a>
+Images are in asset folder
+    assests->images->
+public foler container html pages apart from index 
+
+HTML BOILERPLATE:
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        not displayed to user
+        <meta charset="UTF-8"> (emojis, symbols)
+        displyed on tab bar
+        <title>My website</title>
+    </head>
+    <body>
+        content of website
+        <h1>Hello world</h1>
+    </body>
+</html>

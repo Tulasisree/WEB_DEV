@@ -1,0 +1,9 @@
+absolute file path -> from C:/ i.e root of the hard drive
+                      C:/project/images/cat.png
+relative file path ->(more useful in web dev)
+                    not in root folder.
+                    relative to location of file where we write code
+                    project->[index.html, images ->[cat.png]] 
+                    relative to index.html images/cat.png
+                    ../ [up a level]
+                    ./ [current directory]

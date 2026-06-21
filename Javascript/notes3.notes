@@ -1,0 +1,59 @@
+addEvenetListener(type,listener):
+    sets up a fn to be called when specific event occurs on the target
+    type param:
+        string which specifies the event to listen to
+    listener param:
+        document.querySelector("button").addEventListener("click",handleClick);
+        -> js function that is called when type event gets detected
+        -> we pass function as input, not call
+        -> if we give handleClick(), its a straight up call to the function and it gets called when js gets loaded.
+        -> giving name as param, means call the function when click happens
+
+ANONYMOUS FUNCTION:
+document.querySelector("button").addEventListener("click",function(){
+    alert("I got clicked");
+});
+
+CHROME:
+-> In chrome -> select text in website -> inspect on that text -> now in console type "$0" -> this contains the lements that you selected
+-> for debug mode -> enter debugger;funcname(..);
+
+PLAYING SOUND/AUDIO:
+var aud = new Audio("sound.mp4");
+aud.play();
+
+CLASS AND OBJECTS:
+var schoolStudent = {
+    name: "Tulasi",
+    age : 19,
+    languages : ["Hindi","English","Telugu"]
+}
+CONSTRUCTOR FUNCTION:
+* name starts with capital letter
+function SchoolStudent (name,age,languages){
+    this.name = name;
+    this.age = age;
+    this.languages = languages;
+    this.clean = function(){
+        alert("cheaning in progress");
+    }
+}
+creating object:
+var s1 = new SchoolStudent("Tulasi",19,["Hindi","English","Telugu"]);
+METHODS:
+* functions associated with object
+-> s1.clean();
+
+KEYBOARD EVENT LISTENER:
+document.addEventListener("keypress",function(){..});
+* we will be adding this event to whole document
+get keys from keyboard:
+* we can pass ard to function() which is "event"-> this contains all the details 
+* event.key gives the key pressed
+document.addEventListener("keypress",function(event){event.key});
+
+CALLBACK FUNCTION:
+* functions which are passed as input to other function.
+
+TIMEOUT:
+setTimeOut();

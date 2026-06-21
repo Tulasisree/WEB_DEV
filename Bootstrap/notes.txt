@@ -1,0 +1,53 @@
+include via CDN(getbootstrap.com)
+
+each row has 12 columns
+container -> row container -> columns containers inside row 
+Auto distriubution:
+by default bootstrap will give every column inside the row equal spacing and space
+class names -> row , color
+
+Bootstrap container:
+class : container , container-sm , -md , -lg, -xl , -xxl , -fluid
+
+Sized columns:
+class : col-2 (this takes up 2 cols from 12)
+        (1 - 12)
+
+Bootstrap Breakpoints:
+for building responsively.
+extrasmall          <576px
+small           sm     >=576px mobile
+medium          md             tab
+large           lg             laptop
+extra large     xl              desktop
+ex ex large     xxl             TV
+col-sm-2 , col-sm-4, 
+
+single div can have multiple Breakpoints
+col-sm-12 col-md-8 col-lg-4
+in small take 12/12 full width, med 8/12 , lg 4/12 of width
+
+Bootstrap components:
+    Button:
+        <button type="button" class="btn btn-primary">Primary</button>
+        secondary, success, danger, warning, info, light, dark
+
+    Cards:
+
+    Navs :
+        nav bars, 
+        to see more good nav bards , go to example section.
+
+    features
+    carousel
+    Snippetss
+
+SPACING:
+    the classes are named using format
+        {property}{sides}-{size} for xs
+        {property}{sides}-{breakpoint}-{size} for sm,md,lg,xl,xxl.
+    https://getbootstrap.com/docs/5.3/utilities/spacing/
+
+Dark mode to website :
+    <html lang="en" data-bs-theme="dark">
+    https://getbootstrap.com/docs/5.3/customize/color-modes/

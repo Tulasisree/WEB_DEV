@@ -1,0 +1,41 @@
+h4{
+    color: red;
+}
+
+#h3-id{
+    color: yellow;
+}
+
+.h3-class{
+    color: green;
+    background-color: red;
+}
+
+.h3-class2{color:orange;}
+
+h3[dragabble] {
+    color: red;
+}
+
+h5[dragabble="true"]{
+    color: yellow !important;
+}
+
+.box{
+    background-color:blue;
+    padding:5px;
+}
+
+/*combing selectors*/
+.box p{
+    color:white;
+}
+
+/*combing selectors*/
+.inner-box1 > p {
+    color:pink;
+}
+
+.outer-box{
+    background-color:violet;
+}

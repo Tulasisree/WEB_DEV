@@ -1,0 +1,54 @@
+An asynchronous event-driven JavaScript runtime, Node.js is deigned to build scalable network applications.
+% node -v
+% node //opens up node repl
+liberates JS out of browser
+
+Ruuning JS files:
+% node index.js
+
+NATIVE NODE MODULES:
+comes pre bundled
+node.js docs
+File access, networking , 
+
+FILE SYSTEM:
+native module in nodejs
+* we can require the whole module or parts of it
+const fs = require("fs")
+fs.writeFile(Filename,data,callback);
+READfILE:
+fs.readFile(Filename,callback);
+* if no encoding is specified raw buffer is returned //<Buffer 68 65 6c 6c 6f>
+    fs.readFile(Filename,"utf8",callback); //hello
+
+NPM NODE PACKAGE MANAGER:
+* place which colects modules people have created for node
+* created by github org
+Initialise NPM:
+* npm comes prebundled with node
+"npm init"
+-> this will walk us through creating package.json file.
+        package name: (npm) learning-npm
+        version: (1.0.0) 
+        description: learning npm
+        entry point: (index.js) 
+        test command: 
+        git repository: 
+        keywords: 
+        author: Tulasi
+        license: (ISC) 
+        type: (commonjs)
+
+INSTALLING NPM PACKAGES:
+"npm install/i package-name1 package2 ..."
+-> "npm i sillyname" //https://www.npmjs.com/package/sillyname
+
+ESM ECMASCRIPT MODULES:
+* node has CJS and ESM. Check toggle near modules in nodejs docs
+CJS -> common js
+ESM uses "import" insetad of "require"
+TO make our packge ESM:
+-> package.json -> "type":"module"
+*  When you specifiy
+    -> import xxx from "sillyname" [ should have xxx only], then when you move back to xxx and remove it,
+                                                            we automaticaaly get suggestions for imports
