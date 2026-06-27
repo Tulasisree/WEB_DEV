@@ -1,0 +1,182 @@
+- Every browser has JS engine to render tha page
+- Chrome -> Chrome V8 -> responsible to read JS code and execute them
+
+JS:
+- case senitive
+including js:
+- <script></script> tag in html file at the end
+- best to have in new file and include in html
+ <script src="main.js"></script>
+ - no need of ; we can use if we want
+
+JS SYNTAX:
+Functions:
+function testf(args){
+    ....
+    }
+console.log()
+
+DOM (Document Object Module):
+- whenever the page is loaded the browser create an object "document" 
+- it contains all the html elements (tree type structure with html as head)
+- type document on console and check
+
+Interacting with html elements:
+- through id and class of html tags
+- document.getElementById('greeting')
+    - document.getElementById('greeting').innerHTML="Hello World" //maipulating content inside the tag
+- document.getElementsByClassName('product-item')
+    - returns collection of elements with class name product-item
+    - we can directly use innerHTML when we have collection of elements, we need to use loop
+- document.getElementsByTagName('p')
+- document.getElementsByTagNameNS()//less used
+
+Query Selector:
+- document.querySelector('p#weather') //select p tag with id = 'weather'
+    - document.querySelector('p#weather').innerHTML='Hello World'
+- selects only 1st <p>
+    document.querySelector('p')
+- selects all p tags
+    document.querySelectorAll('p')
+- document.querySelector('.weather') //for class selection
+selecting attributes:
+- document.querySelector("span[data-time=hours]")
+selecting child:
+- document.querySelector("#gallery > img") //img child tag of tag with id gallary
+
+CSS MANIPULATION:
+- .style is where the styles of each element are saved
+- it contains all css properties (.color,.fontWeight, backgroundColor etc)
+- css name font-weight will be fontWeight (camel case)
+- document.querySelector('p#weather').style.color = 'red'
+
+Adding or removing class:
+- document.querySelector('p#weather').classList.add('name of class to add')
+- document.querySelector('p#weather').classList.remove('..')
+toogle() - if the tag has class then remove , otherwise add
+- document.querySelector('p#weather').classList.toggle('..')
+
+EVENTS:
+- addEventListener(event, function what to do when event happends)
+- document.querySelector('p#weather').addEventListener("click",function(){alert('element clicked')})
+
+Variables and Data Types:
+
+var , let , const:
+var:
+    - creates global Variables
+    - available everywhere in the code
+    - var customer = "John"
+    - console.log ('Hello' + customer)
+
+let:
+    - available only in the block of the code.
+    - let customer = "John"
+
+const:
+    - scope is same as let
+    - when we are not resigning the value we use const.
+    - i.e value cant be changed.
+
+Naming Rules:
+- can contain letters, digits, _ , $ 
+- must start with letter, $, or _ not with numbers
+- case sensitive
+- keywords can't be var name
+- camelCase
+
+DataTypes:
+- typeof() -> to check type of Variables
+    - typeof customer or typeof(customer)
+- detectes data type on its own
+    let num1 = 1 //here num1 is number
+    num1 = '1' // here after assignment it canhes to a string
+    num2 = 2
+    num1+num2 -> '12'
+    - js made the decision to conevert to string and concatenate
+
+Boolean:
+true , false
+=== (value and type) 2==='2' //flase
+== (just value) 2=='2' //true
+"2 !='2' -> flase" , " 2 !== '2' //true"
+
+Undefined:
+no value assigned to Variable -> Undefined
+    let a;
+Null:
+intentionally used to represent absence of value
+    let a = null;
+
+null == undefined //true
+null === undefined //false
+
+Strings:
+- let name = 'Tulasi' / "Tulasi"
+- name.length
+- name[0] -> 'T' (also a string, no char type in JS)
+- lname = 'Sree' , name+lname => 'TulasiSree'
+slice():
+    - extract substrings
+    - name.slice(0,2) -> 'Tu'
+    (0 to 1, not including 2)
+replace():
+    - name.replace('T','MT') -> MTulasi
+    // doesn't change name we need to assign
+    - name = name.replace('T','MT')
+    - now name becomes 'MTulasi'
+    - name = name.replace('T','') -> name is 'Tulasi'
+
+Number:
+    - no int,float,long.... Only Number in JS 
+    - let price=17.55 
+    - typeof price -> 'number'
+    - +,-,/,%, ** (powerof)
+Math Object:
+    - Math.round(price) -> 18 // automatic if 17.1 -> 17
+    - Math.floor(price) -> 16 //round down 17.1 -> 17, 17.9 -> 17
+    - Math.ceil(price) -> 18 //round up 17.1->18
+toFixed():
+    - round to fixed number of decimal places
+    - price.toFixed(1) -> 17.6
+
+- when working with values of different data types its ber to convert to the type we want
+    parseFloat():
+    - parseFloat(num1) + parseFloat(num2)
+    toString()
+    - num1.toString() + num2.toString()
+
+Template literals:
+- uses `` and ${} to include any vars in string  
+- `The weather is ${weatherCondition} in ${userLocation} and it’s ${temperature.toString()}°C outside.`
+
+Array:
+    let arr1 = [2,4,6,8]
+    typeof arr1 -> 'object'
+    - arr1.length
+    - arr1[0] //2
+    - arr1[arr1.length-1] //8
+    add at the end  
+        arr1.push(10) -> [2,4,6,8,10] //returns length of arr
+        arr1[arr1.push(12)-1] // 12
+    add at begining
+        arr1.unshift(0) -> [0, 2, 4, 6, 8, 12] // also returns length
+    concat():
+        - doesn't modify the array in place, need to assign
+        arr2 = [14,16]
+        arr1 = arr1.concat(arr2) //arr1 -> [0, 2, 4, 6, 8, 12,14,16]
+
+Objects:
+student1 = {
+    'name':'Tulasi',
+    'yob':1970
+}
+accessing -> student['name']
+          -> student.name
+
+adding new property
+    student.id = "114"; //this will add new id
+changing vaue of property
+    student.name = "MTulasi"
+
+students  = [student1,student2]

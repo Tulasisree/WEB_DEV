@@ -1,0 +1,112 @@
+function a(arg){
+    reurn arg
+}
+
+if(){
+}else if(){
+}else
+
+Date and Time:
+let date1 = new Date()
+- you can also sepcify which date it is
+let date1 = new Date("2027-05-08")
+let date2 = new Date("2027-05-10")
+-> date2 - date1 // returns milliseconds
+-> to convert to days (date2 - date1) / 86400000 //ms per day
+
+date1.getHours()
+date1.getMinutes()
+date1.getSeconds()
+
+Timeout and setInterval:
+//how much time you wanna delay a function
+setTimeout(function(){},time)
+//gets executed after 3 seconds
+setTimeout(function(){
+    console.log("hello")
+},3000)
+
+setInterval:
+    gets excuted every time
+setInterval(function(){},time)
+//gets executed every 3 seconds
+setInterval(function(){
+    console.log("hello")
+},3000)
+
+Pad formatting:
+Pad-> how long you want the string to be
+.padStart() //adds at the start
+.padEnd() //adds at the end
+string x='8'
+x.padStart(4,"_") //4 char long, fill remaining with _
+-> ___8
+
+LOOPS:
+for(let a=0; a<10;a++){}
+//looping array
+
+for(let a in arr1){}
+//for dictionary
+for(let a in arr1){
+    arr1[a] // a is index of array of objects 0,1,2, arr1[a] is object at index a
+}
+
+//1st arg will have the element and 2nd will have the index
+arr1.forEach(function(image,index){})
+
+Creating element:
+galleryImages.forEach(function(image,index){
+    let thumb = document.createElement("img")
+    thumb.src = image.src
+    thumb.alt = image.alt
+    thumb.dataset.arrayIndex = index
+    thumb.dataset.selected = false
+    thumbnails.appendChild(thumb)
+})
+
+code organization & best practices:
+-> use function handlers and call 
+
+classList.add(),remove(),toggle()
+- adds class without removing the existing class,
+- can add mutiple classes (c1,c2)
+- remove class , toogle (if not present add otherwise remove)
+
+heading.className = "product-title" -> replaces exisiting classes of tag with product-title
+
+append(c1,c2,c3) vs appendChild(c1)
+- mutiple vs one
+
+Array Filter:
+numbers = [1,2,3,4,5,6,7,8]
+filtered = numbers.filter(function(item){
+    return item > 4
+})
+
+Navigator for Geolocation:
+-> access to user browser and device , geolocation and much more
+- navigator object
+- navigator.cookieEnabled
+- navigator.geolocation
+
+Arrow Functions:
+() => {}
+
+Fetch Methods:
+- we send request and this might take some time, function will await until the promise is settled
+ so then next lines of code are executed that use the result.
+ fetch(url)
+        .then((resp)=>resp.json())
+        .then( (data) => {})
+
+- Error handling:
+try{
+}
+catch(err){
+}
+
+- build in catch for fetch
+ fetch(url)
+        .then((resp)=>resp.json())
+        .then( (data) => {}).catch(err=>{})
