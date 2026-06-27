@@ -1,4 +1,4 @@
-const weatherApiKey = "5aef0daa45939f66ef623fcef6c7627c"
+const weatherApiKey = "get it from weathermap account"
 const weatherAPIURL = `https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={API key}&units=metric`
 const galleryImages = [
     {
